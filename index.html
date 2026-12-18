@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">\n<link rel="manifest" href="./manifest.webmanifest">\n<link rel="icon" href="./icons/icon-192.png">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dream Bank — копилка мечты</title>
+<style>
+:root{--bg:#090817;--panel:rgba(27,24,55,.78);--line:rgba(190,164,255,.16);--purple:#9b7bff;--pink:#ff83d2;--mint:#83f2c4;--muted:#a9a4c7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#30205c 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#251747 0,transparent 34%),var(--bg);color:#fff;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.aurora{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(85px);opacity:.2;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}.a1{background:#945dff;top:15%;left:-100px}.a2{background:#ff62c6;right:-130px;top:55%;animation-delay:-5s}
+@keyframes drift{to{transform:translate(65px,-45px) scale(1.25)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}@keyframes pop{0%{transform:scale(.75);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}@keyframes fill{from{width:0}}@keyframes pulse{0%,100%{box-shadow:0 0 15px #9b7bff44}50%{box-shadow:0 0 32px #9b7bff99,0 0 65px #ff83d233}}
+.wrap{max-width:980px;margin:auto;padding:26px 18px 50px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#9e7cff,#e47bd5);box-shadow:0 8px 30px #9b7bff55}.brand h1{font-size:17px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}.pill{border:1px solid #9b7bff55;background:#9b7bff19;color:#d7c8ff;border-radius:99px;padding:8px 12px;font-size:11px;letter-spacing:1px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:25px;background:linear-gradient(125deg,rgba(94,66,163,.45),rgba(31,25,65,.82) 52%,rgba(77,39,103,.5));box-shadow:0 18px 70px #0005, inset 0 1px #ffffff18;animation:pulse 5s infinite}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-65px;top:-115px;background:#d3b3ff24;filter:blur(3px)}
+.eyebrow{font-size:11px;color:#d0c3f6;letter-spacing:2px}.balance{font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-2px;margin:9px 0 4px;background:linear-gradient(90deg,#fff,#d7c4ff,#ffb9e8,#fff);background-size:200%;color:transparent;background-clip:text;animation:shimmer 7s linear infinite}.sub{color:#c0b9db;font-size:13px}.progress-head{display:flex;justify-content:space-between;margin:22px 0 9px;font-size:12px;color:#d7d0ed}.track{height:11px;background:#ffffff20;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b70ff,#e88bd9,#9af0d0);box-shadow:0 0 18px #c08cff;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.hero-foot{display:flex;justify-content:space-between;margin-top:9px;color:#b9b1d4;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat,.card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);border-radius:20px;padding:16px;box-shadow:0 12px 35px #0002}.stat .ico{font-size:20px}.stat strong{display:block;font-size:21px;margin:8px 0 2px}.stat span:last-child{font-size:11px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 13px}.section-title h2{font-size:17px;margin:0}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.card h3{margin:0 0 14px;font-size:15px}.field{width:100%;border:1px solid #ffffff20;background:#100e24;color:white;padding:13px 14px;border-radius:13px;outline:none;font-size:14px;margin:5px 0 10px}.field:focus{border-color:#a88bff;box-shadow:0 0 0 3px #9b7bff20}.btn{border:0;border-radius:13px;padding:13px 16px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#8666f5,#bd76dc);box-shadow:0 8px 24px #946bff44;transition:.2s;width:100%;font-size:13px}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:scale(.98)}.btn.secondary{background:#ffffff0d;border:1px solid var(--line);box-shadow:none;color:#d8cefa}.goal{padding:15px;border:1px solid #ffffff12;background:#ffffff08;border-radius:17px;margin-bottom:10px;transition:.25s}.goal:hover{transform:translateY(-3px);border-color:#b99cff66}.goal-top{display:flex;align-items:center;gap:10px}.emoji{font-size:25px;width:42px;height:42px;border-radius:14px;background:#9b7bff1c;display:grid;place-items:center}.goal-name{font-weight:700;font-size:13px;flex:1}.percent{font-size:11px;color:#d7c6ff}.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:12px 0 7px}.goal .track{height:7px}.goal .bar{background:linear-gradient(90deg,#9675ff,#ff8dd9)}.goal-actions{display:flex;gap:7px;margin-top:10px}.goal-actions button{width:auto;flex:1;padding:8px;font-size:11px}.history-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ffffff10;font-size:12px}.history-item:last-child{border:0}.plus{color:var(--mint);font-weight:700}.history-left{display:flex;align-items:center;gap:9px}.history-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#83f2c41a}
+.footer{text-align:center;color:#706b8e;font-size:10px;letter-spacing:2px;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#282044;border:1px solid #b99cff66;padding:12px 18px;border-radius:99px;box-shadow:0 8px 35px #0008;opacity:0;pointer-events:none;transition:.3s;z-index:10;font-size:13px;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:20;pointer-events:none;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}
+@media(max-width:680px){.wrap{padding:18px 13px 35px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:17px}.hero{padding:21px}.top{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">💎</div><div><h1>DREAM BANK</h1><small>СОБИРАЙ СВОИ МЕЧТЫ</small></div></div><div class="pill">✦ ULTRA MODE</div></header>
+<section class="hero">
+<div class="eyebrow">✧ ТВОЙ КАПИТАЛ МЕЧТЫ</div><div class="balance" id="balance">7 850 ₽</div><div class="sub">Каждый маленький шаг приближает тебя к большому ✨</div>
+<div class="progress-head"><span>Общая цель</span><strong id="percent">39%</strong></div><div class="track"><div class="bar" id="mainBar"></div></div>
+<div class="hero-foot"><span id="targetLabel">Цель: 20 000 ₽</span><span id="leftLabel">Осталось: 12 150 ₽</span></div>
+</section>
+<section class="stats">
+<div class="stat"><span class="ico">🎯</span><strong id="goalCount">3</strong><span>Мои цели</span></div>
+<div class="stat"><span class="ico">⚡</span><strong id="depositCount">4</strong><span>Пополнений</span></div>
+<div class="stat"><span class="ico">🏆</span><strong id="level">1</strong><span>Уровень мечтателя</span></div>
+</section>
+<div class="section-title"><h2>✨ Моя копилка</h2><small>Твой прогресс в реальном времени</small></div>
+<section class="grid">
+<div class="card"><h3>🪙 Пополнить копилку</h3><label class="eyebrow" for="deposit">СУММА ПОПОЛНЕНИЯ · ₽</label><input class="field" id="deposit" type="number" min="1" placeholder="Например, 500"><button class="btn" id="addMoney">＋ Добавить деньги</button><p style="color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0 0">Это виртуальный трекер накоплений — он не переводит настоящие деньги.</p></div>
+<div class="card"><h3>🌟 Новая мечта</h3><input class="field" id="newName" maxlength="28" placeholder="Например, велосипед"><input class="field" id="newTarget" type="number" min="1" placeholder="Сколько нужно накопить?"><button class="btn secondary" id="addGoal">＋ Создать цель</button></div>
+</section>
+<div class="section-title"><h2>🚀 Мои мечты</h2><small id="goalSubtitle">3 активные цели</small></div>
+<section class="card" id="goals"></section>
+<div class="section-title"><h2>📜 История</h2><small>Последние операции</small></div>
+<section class="card" id="history"></section>
+<div class="footer">DREAM BANK · DREAM BIG · ✦</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const defaults={balance:7850,goals:[{name:"Новый iPhone",saved:4500,target:10000,emoji:"📱"},{name:"Путешествие",saved:2350,target:7000,emoji:"✈️"},{name:"Моя мечта",saved:1000,target:3000,emoji:"⭐"}],history:[{name:"Пополнение копилки",amount:500},{name:"Пополнение копилки",amount:1000},{name:"Пополнение копилки",amount:500},{name:"Пополнение копилки",amount:350}],mainTarget:20000};
+let data;try{data=JSON.parse(localStorage.getItem("dreamBankUltra"))||defaults}catch(e){data=defaults}
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("ru-RU")+" ₽",sumGoals=()=>data.goals.reduce((s,g)=>s+g.saved,0);
+function save(){try{localStorage.setItem("dreamBankUltra",JSON.stringify(data))}catch(e){}}
+function render(){
+$("balance").textContent=fmt(data.balance);let p=Math.min(100,data.balance/data.mainTarget*100);
+$("percent").textContent=Math.round(p)+"%";$("mainBar").style.width=p+"%";$("targetLabel").textContent="Цель: "+fmt(data.mainTarget);$("leftLabel").textContent="Осталось: "+fmt(Math.max(0,data.mainTarget-data.balance));
+$("goalCount").textContent=data.goals.length;$("depositCount").textContent=data.history.length;$("level").textContent=Math.max(1,Math.floor(data.balance/5000)+1);$("goalSubtitle").textContent=data.goals.length+" активные цели";
+$("goals").innerHTML=data.goals.map((g,i)=>{let pct=Math.min(100,g.saved/g.target*100);return `<article class="goal"><div class="goal-top"><div class="emoji">${g.emoji}</div><div class="goal-name">${escapeHtml(g.name)}</div><div class="percent">${Math.round(pct)}%</div></div><div class="goal-meta"><span>${fmt(g.saved)} собрано</span><span>из ${fmt(g.target)}</span></div><div class="track"><div class="bar" style="width:${pct}%"></div></div><div class="goal-actions"><button class="btn secondary" onclick="putInGoal(${i},100)">＋ 100 ₽</button><button class="btn secondary" onclick="putInGoal(${i},500)">＋ 500 ₽</button></div></article>`}).join("")||'<p style="color:var(--muted);font-size:13px">Пока нет целей. Создай свою первую мечту выше ✨</p>';
+$("history").innerHTML=data.history.slice(0,8).map(t=>`<div class="history-item"><div class="history-left"><div class="history-icon">↗</div><span>${escapeHtml(t.name)}</span></div><span class="plus">+${fmt(t.amount)}</span></div>`).join("")||'<span style="color:var(--muted)">Операций пока нет</span>';
+save()
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function confetti(){const colors=["#a98aff","#ff83d2","#83f2c4","#ffe38b","#ffffff"];for(let i=0;i<65;i++){let el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%colors.length];el.style.animationDelay=Math.random()*.7+"s";el.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(el);setTimeout(()=>el.remove(),3400)}}
+function deposit(amount,name="Пополнение копилки"){if(!Number.isFinite(amount)||amount<=0||amount>100000000){toast("Введи корректную сумму 🙂");return}data.balance+=amount;data.history.unshift({name,amount});render();toast("✨ +"+fmt(amount)+" добавлено!");if(data.balance>=data.mainTarget)confetti()}
+$("addMoney").addEventListener("click",()=>{let n=Number($("deposit").value);if(n>0){deposit(n);$("deposit").value=""}});
+$("deposit").addEventListener("keydown",e=>{if(e.key==="Enter")$("addMoney").click()});
+$("addGoal").addEventListener("click",()=>{let name=$("newName").value.trim(),target=Number($("newTarget").value);if(!name||!Number.isFinite(target)||target<=0){toast("Заполни название и сумму цели");return}data.goals.push({name,saved:0,target,emoji:["🌈","🎧","🚲","🎮","🌴","⭐"][Math.floor(Math.random()*6)]});$("newName").value="";$("newTarget").value="";render();toast("🌟 Новая мечта создана!")});
+window.putInGoal=(i,n)=>{let g=data.goals[i];if(!g)return;if(data.balance<n){toast("В общей копилке пока недостаточно средств");return}data.balance-=n;g.saved+=n;data.history.unshift({name:"В цель: "+g.name,amount:n});render();toast("💜 Ты приблизился к мечте!");if(g.saved>=g.target)confetti()};
+render();
+</script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>\n</body></html>
